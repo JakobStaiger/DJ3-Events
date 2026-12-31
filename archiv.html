@@ -5,8 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Archiv - Unsere Story</title>
     <link rel="icon" type="image/png" href="logo.png">
+    <script>
+    (() => {
+        const mode = localStorage.getItem("dj3-theme") || "dark";
+        const theme = mode === "system"
+            ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+            : mode;
+        document.documentElement.dataset.theme = theme;
+    })();
+    </script>
     <link rel="stylesheet" href="style.css">
     <script src="language.js" defer></script>
+    <script src="settings.js" defer></script>
 </head>
 <body>
 
@@ -24,18 +34,40 @@
              <a href="shop.html" data-i18n="shop">Shop</a>
              <a href="archiv.html" class="active" data-i18n="archiv">Archiv</a>
              <a href="kontakt.html" data-i18n="kontakt">Kontakt</a>
-            <div class="language-switch">
-                <button type="button" data-lang="de" aria-label="Deutsch">
-                    🇩🇪
-                </button>
-
-                <span class="language-divider">|</span>
-
-                <button type="button" data-lang="en" aria-label="English">
-                    🇬🇧
-                </button>
-            </div>
+            <button
+                id="settings-open"
+                class="settings-button"
+                type="button"
+                aria-label="Einstellungen öffnen"
+                aria-haspopup="dialog"
+                aria-controls="settings-dialog"
+                aria-expanded="false"
+            ><span aria-hidden="true">⚙️</span></button>
         </nav>
+
+<dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+        <div class="settings-header">
+            <h2 id="settings-title">Einstellungen</h2>
+            <button id="settings-close" class="settings-close" type="button" aria-label="Schließen">✕</button>
+        </div>
+
+        <section class="settings-section" aria-labelledby="settings-language-title">
+            <h3 id="settings-language-title">Sprache</h3>
+            <div class="language-switch settings-language-switch">
+                <button type="button" class="language-button" data-lang="de" aria-label="Deutsch">🇩🇪 Deutsch</button>
+                <button type="button" class="language-button" data-lang="en" aria-label="English">🇬🇧 English</button>
+            </div>
+        </section>
+
+        <section class="settings-section" aria-labelledby="settings-theme-title">
+            <h3 id="settings-theme-title">Darstellung</h3>
+            <select id="theme-select" aria-label="Darstellung auswählen">
+                <option value="dark">🌙 Dunkel (Standard)</option>
+                <option value="system">💻 Systemeinstellung verwenden (Beta)</option>
+                <option value="light">☀️ Hell (Beta)</option>
+            </select>
+        </section>
+    </dialog>
     </header>
 
     <main>
