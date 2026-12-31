@@ -46,24 +46,24 @@
 
 <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
         <div class="settings-header">
-            <h2 id="settings-title">Einstellungen</h2>
+            <h2 id="settings-title" data-i18n="settings">Einstellungen</h2>
             <button id="settings-close" class="settings-close" type="button" aria-label="Schließen">✕</button>
         </div>
 
         <section class="settings-section" aria-labelledby="settings-language-title">
-            <h3 id="settings-language-title">Sprache</h3>
+            <h3 id="settings-language-title" data-i18n="language">Sprache</h3>
             <div class="language-switch settings-language-switch">
-                <button type="button" class="language-button" data-lang="de" aria-label="Deutsch">🇩🇪 Deutsch</button>
-                <button type="button" class="language-button" data-lang="en" aria-label="English">🇬🇧 English</button>
+                <button type="button" class="language-button" data-lang="de" aria-label="Deutsch" data-i18n="german">🇩🇪 Deutsch</button>
+                <button type="button" class="language-button" data-lang="en" aria-label="English" data-i18n="english">🇬🇧 English</button>
             </div>
         </section>
 
         <section class="settings-section" aria-labelledby="settings-theme-title">
-            <h3 id="settings-theme-title">Darstellung</h3>
+            <h3 id="settings-theme-title" data-i18n="theme">Darstellung</h3>
             <select id="theme-select" aria-label="Darstellung auswählen">
-                <option value="dark">🌙 Dunkel (Standard)</option>
-                <option value="system">💻 Systemeinstellung verwenden (Beta)</option>
-                <option value="light">☀️ Hell (Beta)</option>
+                <option value="dark" data-i18n="dark">🌙 Dunkel (Standard)</option>
+                <option value="system" data-i18n="system">💻 Systemeinstellung verwenden (Beta)</option>
+                <option value="light" data-i18n="light">☀️ Hell (Beta)</option>
             </select>
         </section>
     </dialog>

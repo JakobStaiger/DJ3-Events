@@ -9,6 +9,16 @@ const translations = {
         kontakt: "Kontakt",
         zurück: "Zurück",
 
+        // Settings
+        settings: "⚙️ Einstellungen",
+        language: "Sprache",
+        german: "🇩🇪 Deutsch",
+        english: "🇬🇧 English",
+        theme: "Darstellung",
+        dark: "🌙 Dunkel (Standard)",
+        system: "💻 Systemeinstellung verwenden (beta)",
+        light: "☀️ Hell (beta)",
+
         // Hauptseite
         crew: "PARTY CREW & EQUIPMENT VERLEIH",
 
@@ -60,6 +70,16 @@ const translations = {
         archiv: "Archive",
         kontakt: "Contact",
         zurück: "Back",
+
+        // Settings
+        settings: "⚙️ Settings",
+        language: "Language",
+        german: "🇩🇪 German",
+        english: "🇬🇧 English",
+        theme: "Appearance",
+        dark: "🌙 Dark (Default)",
+        system: "💻 Use System Setting (Beta)",
+        light: "☀️ Light (Beta)",
 
         // Hauptseite
         crew: "PARTY CREW & EQUIPMENT RENTAL",
