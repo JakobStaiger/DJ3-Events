@@ -1,5 +1,5 @@
 // script.js
-const partyStart = new Date(2026, 11, 31, 19, 0, 0).getTime();
+const partyStart = new Date(2026, 11, 31, 20, 0, 0).getTime();
 const partyEnd   = new Date(2026, 11, 1, 5, 0, 0).getTime();
 
 const updateCountdown = setInterval(function() {
