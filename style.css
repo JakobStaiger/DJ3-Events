@@ -966,6 +966,10 @@ main,
     color: var(--secondary-text);
 }
 
+.home-page .image-caption {
+    background: var(--bg-color);
+}
+
 .home-page .cta-button.secondary {
     color: var(--text-color);
     border-color: var(--border-color);
