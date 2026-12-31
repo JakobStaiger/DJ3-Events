@@ -39,27 +39,57 @@
             <a href="shop.html" data-i18n="shop">Shop</a>
             <a href="archiv.html" data-i18n="archiv">Archiv</a>
             <a href="kontakt.html" data-i18n="kontakt">Kontakt</a>
-            <div class="language-switch">
-                <button type="button" data-lang="de" aria-label="Deutsch">
-                    🇩🇪
-                </button>
+            <!-- Einstellungsbutton -->
+            <button
+                id="settings-open"
+                class="settings-button"
+                aria-label="Einstellungen öffnen"
+                aria-haspopup="dialog"
+            >
+                ⚙️
+            </button>
 
-                <span class="language-divider">|</span>
+            <!-- Einstellungs-Popup -->
+            <dialog id="settings-dialog" class="settings-dialog">
 
-                <button type="button" data-lang="en" aria-label="English">
-                   🇬🇧
-                </button>
-            </div>
+                <div class="settings-header">
+                    <h2>Einstellungen</h2>
 
-            <div class="theme-settings">
-             <label for="theme-select">Darstellung:</label>
+                    <button
+                        id="settings-close"
+                        class="settings-close"
+                        aria-label="Schließen"
+                    >
+                        ✕
+                    </button>
+                </div>
 
-             <select id="theme-select">
-                 <option value="dark">🌙 Dunkel</option>
-                 <option value="system">💻 Systemeinstellung</option>
-                 <option value="light">☀️ Hell</option>
-                 </select>
-            </div>
+                <div class="settings-section">
+                    <h3>Sprache</h3>
+
+                    <div class="language-options">
+                        <button class="language-button" data-lang="de">
+                            🇩🇪 Deutsch
+                        </button>
+
+                        <button class="language-button" data-lang="en">
+                            🇬🇧 English
+                        </button>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Darstellung</h3>
+
+                    <select id="theme-select">
+                        <option value="dark">🌙 Dunkel (Standard)</option>
+                        <option value="system">💻 Systemeinstellung verwenden</option>
+                        <option value="light">☀️ Hell</option>
+                    </select>
+                </div>
+
+            </dialog>
+
         </nav>
     </header>
     

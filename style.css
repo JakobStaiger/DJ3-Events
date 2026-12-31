@@ -853,40 +853,185 @@ h2 {
    Darkmode Integration
    ==================== */
 
-/* Standard: Dark Mode */
+/* DARK MODE – STANDARD */
 :root {
     color-scheme: dark;
 
-    --bg-color: #121212;
-    --text-color: #ffffff;
-    --card-color: #1e1e1e;
-    --nav-color: #181818;
-    --border-color: #333333;
+    --bg-color: #111318;
+    --text-color: #FFFFFF;
+    --secondary-text: #AEB7C4;
+    --card-color: #202631;
+    --nav-color: #181C24;
+    --accent-color: #579BFF;
+    --border-color: #343C49;
+    --input-color: #202631;
 }
 
-/* Light Mode */
+/* LIGHT MODE */
 :root[data-theme="light"] {
     color-scheme: light;
 
-    --bg-color: #ffffff;
-    --text-color: #222222;
-    --card-color: #f2f2f2;
-    --nav-color: #eeeeee;
-    --border-color: #dddddd;
+    --bg-color: #F4F6FA;
+    --text-color: #182235;
+    --secondary-text: #526174;
+    --card-color: #FFFFFF;
+    --nav-color: #E9EDF4;
+    --accent-color: #2468C9;
+    --border-color: #D8DFE9;
+    --input-color: #FFFFFF;
 }
 
-/* Auf Website-Elemente anwenden */
+/* GESAMTE WEBSITE */
+html,
 body {
-    background: var(--bg-color);
+    min-height: 100%;
+    background-color: var(--bg-color);
     color: var(--text-color);
-    transition: background-color 0.25s, color 0.25s;
 }
 
+body {
+    margin: 0;
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+/* Alle Elemente erben die Textfarbe */
+body,
+body p,
+body h1,
+body h2,
+body h3,
+body li,
+body label {
+    color: var(--text-color);
+}
+
+/* Karten und Inhaltsbereiche */
+.card,
+section,
+.content-box {
+    background-color: var(--card-color);
+    border-color: var(--border-color);
+}
+
+/* Navigation */
+header,
 nav {
-    background: var(--nav-color);
+    background-color: var(--nav-color);
+    color: var(--text-color);
 }
 
-.card {
-    background: var(--card-color);
+/* Links und Buttons */
+a {
+    color: var(--accent-color);
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Formulare */
+input,
+textarea,
+select {
+    background-color: var(--input-color);
+    color: var(--text-color);
     border: 1px solid var(--border-color);
+}
+
+/* Einstellungsbutton im Header */
+.settings-button {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.settings-button:hover {
+    background: var(--card-color);
+}
+
+/* Popup */
+.settings-dialog {
+    width: min(360px, calc(100% - 48px));
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px;
+
+    background: var(--card-color);
+    color: var(--text-color);
+
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+}
+
+.settings-dialog::backdrop {
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(4px);
+}
+
+.settings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.settings-header h2 {
+    margin: 0;
+}
+
+.settings-close {
+    border: none;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.settings-section {
+    margin-bottom: 22px;
+}
+
+.settings-section h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.language-options {
+    display: flex;
+    gap: 10px;
+}
+
+.language-button,
+.settings-dialog select {
+    background: var(--input-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    padding: 11px;
+    font-size: 14px;
+}
+
+.language-button {
+    flex: 1;
+    cursor: pointer;
+}
+
+.language-button:hover {
+    border-color: var(--accent-color);
+}
+
+.settings-dialog select {
+    width: 100%;
+}
+
+.settings-dialog button:focus-visible,
+.settings-dialog select:focus-visible,
+.settings-button:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
 }
