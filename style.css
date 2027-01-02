@@ -1538,3 +1538,35 @@ textarea::placeholder {
         transition: none;
     }
 }
+
+
+/* =========================================================
+   SHOP – THEMEABHÄNGIGE BUNDLE-GRAFIKEN
+   Die Originalgrafiken bleiben im Lightmode sichtbar.
+   Im Darkmode werden die transparenten Negativ-Versionen genutzt.
+   ========================================================= */
+
+.theme-image {
+    display: block;
+    width: 100%;
+}
+
+.theme-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+/* Standard und Lightmode: ursprüngliche Grafiken */
+.theme-image .theme-image-dark {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-image .theme-image-light {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-image .theme-image-dark {
+    display: block;
+}
